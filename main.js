@@ -22,11 +22,47 @@ document.querySelectorAll("form[data-contact]").forEach(function (form) {
       .then(function (r) {
         if (!r.ok) throw new Error();
         form.reset();
-        note.textContent = "Thank you, your message has arrived. Talk soon.";
+        note.textContent = "Message received. It's drifting my way as we speak.";
         note.dataset.state = "done";
       })
       .catch(function () {
         note.textContent = "That didn't go through. Please try again, or write to me on Instagram.";
+        note.dataset.state = "";
+      });
+  });
+});
+
+// Mailing list sign-up. PREVIEW mode until MAILING_ENDPOINT is set
+// (MailerLite: the form action address from the embedded form's HTML code).
+var MAILING_ENDPOINT = "";
+document.querySelectorAll("form[data-signup]").forEach(function (form) {
+  var note = form.querySelector(".note");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      note.textContent = "Please add a valid email and tick the box.";
+      note.dataset.state = "";
+      return;
+    }
+    if (!MAILING_ENDPOINT) {
+      note.textContent = "Looks good. This is a preview, so you weren't signed up yet.";
+      note.dataset.state = "done";
+      return;
+    }
+    var data = new FormData();
+    data.append("fields[email]", form.email.value);
+    data.append("fields[interest]", form.topic.value);
+    data.append("ml-submit", "1");
+    data.append("anticsrf", "true");
+    fetch(MAILING_ENDPOINT, { method: "POST", body: data })
+      .then(function (r) {
+        if (!r.ok) throw new Error();
+        form.reset();
+        note.textContent = "You're in. Check your inbox to confirm, the fish insist.";
+        note.dataset.state = "done";
+      })
+      .catch(function () {
+        note.textContent = "That didn't go through. Please try again.";
         note.dataset.state = "";
       });
   });

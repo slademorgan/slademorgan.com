@@ -30,6 +30,7 @@
   <section class="intro">
     <div class="wrap">
       <p>artist, musician and sound practitioner. <em class="wave">swimming in sound.</em></p>
+      <a class="next-up" href="sound.html#calendar" data-next hidden></a>
     </div>
   </section>
 
@@ -39,7 +40,7 @@
         <div class="pic ripple"><span class="ring"></span><span class="ring r2"></span><span class="ring r3"></span><img src="img/sound-tile.jpg" alt="Crystal singing bowls and candles laid out for a sound bath"></div>
         <h2>Sound</h2>
         <p>Sound baths in studios, in nature, for teams and one to one. A practice of deep listening.</p>
-        <a class="btn" href="sound.html">Discover</a>
+        <a class="btn" href="sound.html">Experience</a>
       </article>
       <article class="work">
         <div class="pic cat" aria-hidden="false"><img class="cat-head" src="img/cat-head.png" alt="Slade's painted cat, wearing a crown"><img class="cat-crown" src="img/cat-crown.png" alt=""></div>
@@ -69,13 +70,46 @@
     </div>
   </section>
 
+  <section class="letters" id="letters">
+    <div class="wrap letters-in">
+      <div>
+        <h2 class="h-l">letters from the deep</h2>
+        <p class="lead">Messages that wash ashore now and then, with a few gifts inside:</p>
+        <ul class="perks">
+          <li>Discounts on sound baths</li>
+          <li>24 hours early access to new art drops</li>
+          <li>15% off all artwork</li>
+        </ul>
+      </div>
+      <form class="letters-form" data-signup novalidate>
+        <div class="field full">
+          <label for="sub-email">Email</label>
+          <input id="sub-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field full">
+          <label for="sub-topic">Tell me about</label>
+          <select id="sub-topic" name="topic">
+            <option value="both">Sound and art</option>
+            <option value="sound">Sound</option>
+            <option value="art">Art</option>
+          </select>
+        </div>
+        <label class="consent"><input type="checkbox" name="consent" required> I'd like to receive emails from Slade. I can unsubscribe at any time, no hard feelings.</label>
+        <div class="send">
+          <button class="btn" type="submit">Sign up</button>
+          <p class="note" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
   <p class="glyphs" aria-hidden="true">𓆝 𓆟 𓆞 𓆝 𓆟</p>
 
 <section class="contact band" id="contact">
   <div class="wrap">
     <div>
       <h2 class="h-l">Let's create something together.</h2>
-      <p class="lead">Book a sound bath, ask about a painting or a print, or just say hello. I'll get back to you within two days.</p>
+      <p class="lead">Book a sound bath, ask about a painting or a print, or just say hello. I'll get back to you soon enough.</p>
     </div>
     <form data-contact novalidate>
       <div class="field">
@@ -122,5 +156,6 @@
 <script src="whimsy.js"></script>
 <script src="de.js"></script>
 <script src="lang.js"></script>
+<script src="calendar.js"></script>
 </body>
 </html>
