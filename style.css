@@ -434,3 +434,7 @@ img.gf-body.gf-catimg { width: 100%; height: auto; opacity: 1; display: block; f
 .calendar.past .cal-date b { font-size: 34px; }
 .calendar.past .cal-title { font-size: 24px; }
 .calendar.past .cal-date { width: 96px; } .cal-date i { white-space: nowrap; }
+
+/* homepage tiles: the pictures are links too */
+.pic-link { display: block; width: min(100%, 240px); cursor: pointer; }
+.pic-link .pic { width: 100%; }
