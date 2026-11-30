@@ -1,7 +1,7 @@
 // Contact forms. PREVIEW mode: nothing is sent.
 // When the site goes live, set FORM_ENDPOINT to the form service address (e.g. Formspree)
 // and messages will be emailed to Slade.
-var FORM_ENDPOINT = "";
+var FORM_ENDPOINT = "https://formspree.io/f/mljbynva";
 
 document.querySelectorAll("form[data-contact]").forEach(function (form) {
   var note = form.querySelector(".note");
@@ -18,7 +18,9 @@ document.querySelectorAll("form[data-contact]").forEach(function (form) {
       return;
     }
     note.textContent = "Sending…";
-    fetch(FORM_ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+    var fd = new FormData(form);
+    fd.append("_subject", "slademorgan.com: " + (form.reason ? form.reason.value : "new message"));
+    fetch(FORM_ENDPOINT, { method: "POST", body: fd, headers: { Accept: "application/json" } })
       .then(function (r) {
         if (!r.ok) throw new Error();
         form.reset();
