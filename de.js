@@ -141,5 +141,7 @@ window.SLADE_DE = {
 "whether it's for your studio, your team, your friends or just for you, tell me what you have in mind and i'll get back to you soon enough.": "Ob für dein Studio, dein Team, deine Freunde oder nur für dich: Erzähl mir, was du dir vorstellst, und ich melde mich bald genug.",
 "for gigs, radio, releases or collaborations, drop me a line.": "Für Gigs, Radio, Releases oder Kollaborationen: Schreib mir.",
 "book a sound bath, ask about a painting or a print, or just say hello. i'll get back to you soon enough.": "Buche ein Klangbad, frag nach einem Bild oder einem Druck, oder sag einfach hallo. Ich melde mich bald genug.",
-"past": "Vergangen"
+"past": "Vergangen",
+"first name": "Vorname",
+"please add your first name, a valid email and tick the box.": "Bitte gib deinen Vornamen und eine gültige E-Mail an und setz das Häkchen."
 };

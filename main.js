@@ -42,7 +42,7 @@ document.querySelectorAll("form[data-signup]").forEach(function (form) {
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!form.checkValidity()) {
-      note.textContent = "Please add a valid email and tick the box.";
+      note.textContent = "Please add your first name, a valid email and tick the box.";
       note.dataset.state = "";
       return;
     }
@@ -53,6 +53,7 @@ document.querySelectorAll("form[data-signup]").forEach(function (form) {
     }
     var data = new FormData();
     data.append("fields[email]", form.email.value);
+    data.append("fields[name]", form.name.value);
     data.append("fields[interest]", form.topic.value);
     data.append("ml-submit", "1");
     data.append("anticsrf", "true");
